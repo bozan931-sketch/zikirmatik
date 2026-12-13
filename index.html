@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Zikirmatik</title>
+
+  <!-- PWA ve Tam Ekran Mobil Uygulama Ayarları -->
+  <meta name="application-name" content="Zikirmatik" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Zikirmatik" />
+  <meta id="themeColorMeta" name="theme-color" content="#f7f5ef" />
+
+  <!-- Satır İçi SVG Uygulama İkonu (Hilal ve Tesbih Taneleri) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%230f766e'/%3E%3Ccircle cx='256' cy='256' r='164' fill='none' stroke='%23c59d3f' stroke-width='14' stroke-dasharray='18 24' stroke-linecap='round' opacity='0.75'/%3E%3Cpath d='M292 148a110 110 0 1 0 66 182 90 90 0 1 1-66-182z' fill='%23f7f5ef'/%3E%3Ccircle cx='338' cy='186' r='15' fill='%23c59d3f'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%230f766e'/%3E%3Ccircle cx='256' cy='256' r='164' fill='none' stroke='%23c59d3f' stroke-width='14' stroke-dasharray='18 24' stroke-linecap='round' opacity='0.75'/%3E%3Cpath d='M292 148a110 110 0 1 0 66 182 90 90 0 1 1-66-182z' fill='%23f7f5ef'/%3E%3Ccircle cx='338' cy='186' r='15' fill='%23c59d3f'/%3E%3C/svg%3E" />
+
+  <!-- Satır İçi Web App Manifest -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Zikirmatik%22%2C%22short_name%22%3A%22Zikirmatik%22%2C%22description%22%3A%22Namaz%20sonras%C4%B1%20ve%20g%C3%BCnl%C3%BCk%20zikirler%20i%C3%A7in%20sade%20zikir%20sayac%C4%B1%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23f7f5ef%22%2C%22theme_color%22%3A%22%23f7f5ef%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520512%2520512'%253E%253Crect%2520width%3D'512'%2520height%3D'512'%2520rx%3D'116'%2520fill%3D'%25230f766e'%2F%253E%253Cpath%2520d%3D'M292%2520148a110%2520110%25200%25201%25200%252066%2520182%252090%252090%25200%25201%25201-66-182z'%2520fill%3D'%2523f7f5ef'%2F%253E%253Ccircle%2520cx%3D'338'%2520cy%3D'186'%2520r%3D'15'%2520fill%3D'%2523c59d3f'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
+
+  <style>
+    /* =========================================================================
+       1. TEMA DEĞİŞKENLERİ (AYDINLIK & KARANLIK)
+       ========================================================================= */
+    :root,
+    [data-theme="light"] {
+      --bg-app: #f7f5ef;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f0ede4;
+      --bg-input: #f4f1e8;
+      --accent: #0f766e;
+      --accent-strong: #0b5d57;
+      --accent-soft: rgba(15, 118, 110, 0.1);
+      --gold: #c59d3f;
+      --gold-soft: rgba(197, 157, 63, 0.14);
+      --gold-text: #8c6a1f;
+      --text-main: #172522;
+      --text-secondary: #536661;
+      --text-muted: #82948f;
+      --border: rgba(15, 118, 110, 0.14);
+      --border-gold: rgba(197, 157, 63, 0.45);
+      --ring-track: rgba(15, 118, 110, 0.12);
+      --counter-bg: radial-gradient(circle at 35% 25%, #ffffff 0%, #f5f2e9 75%, #ebe6d8 100%);
+      --counter-shadow: 0 18px 42px -14px rgba(15, 118, 110, 0.22), inset 0 2px 5px rgba(255, 255, 255, 0.95);
+      --counter-shadow-active: 0 10px 24px -10px rgba(15, 118, 110, 0.28), inset 0 2px 8px rgba(15, 118, 110, 0.08);
+      --modal-backdrop: rgba(15, 28, 25, 0.52);
+      --toast-bg: #172522;
+      --toast-text: #f7f5ef;
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --ripple-color: rgba(15, 118, 110, 0.16);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0e1412;
+      --bg-card: #16201d;
+      --bg-card-hover: #1d2b27;
+      --bg-input: #111917;
+      --accent: #2dd4bf;
+      --accent-strong: #10b981;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --gold-text: #e3c463;
+      --text-main: #e8edea;
+      --text-secondary: #9fb0a9;
+      --text-muted: #6c7d76;
+      --border: rgba(45, 212, 191, 0.15);
+      --border-gold: rgba(212, 175, 55, 0.42);
+      --ring-track: rgba(232, 237, 234, 0.09);
+      --counter-bg: radial-gradient(circle at 35% 25%, #1e2c28 0%, #15201d 72%, #101816 100%);
+      --counter-shadow: 0 22px 48px -14px rgba(0, 0, 0, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.07);
+      --counter-shadow-active: 0 10px 24px -8px rgba(0, 0, 0, 0.75), inset 0 2px 10px rgba(0, 0, 0, 0.45);
+      --modal-backdrop: rgba(0, 0, 0, 0.72);
+      --toast-bg: #1f2e2a;
+      --toast-text: #e8edea;
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --ripple-color: rgba(45, 212, 191, 0.18);
+    }
+
+    /* =========================================================================
+       2. TEMEL SIFIRLAMA VE DÜZEN
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body.blackout-active {
+      background-color: #000000;
+      overflow: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Ana Uygulama Kapsayıcısı */
+    .app-shell {
+      min-height: 100dvh;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+    }
+
+    /* =========================================================================
+       3. ÜST ÇUBUK (HEADER)
+       ========================================================================= */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px -4px var(--accent-soft);
+    }
+
+    [data-theme="dark"] .brand-icon {
+      color: #0e1412;
+    }
+
+    .brand-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      height: 40px;
+      min-width: 40px;
+      padding: 0 10px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .blackout-trigger {
+      background: var(--accent-soft);
+      border-color: var(--border);
+      color: var(--accent);
+      padding: 0 12px;
+    }
+
+    /* =========================================================================
+       4. ZİKİR SEKMELERİ
+       ========================================================================= */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0 8px;
+    }
+
+    .tabs-scroll {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      flex: 1;
+      padding: 2px 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .dhikr-tab {
+      flex-shrink: 0;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .dhikr-tab-name {
+      max-width: 135px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .dhikr-tab-count {
+      font-size: 0.74rem;
+      opacity: 0.8;
+    }
+
+    .dhikr-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .dhikr-tab.active {
+      color: #0e1412;
+    }
+
+    .dhikr-tab.active.completed {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #172522;
+    }
+
+    .add-tab-btn {
+      flex-shrink: 0;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.12s ease;
+    }
+
+    .add-tab-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* =========================================================================
+       5. MERKEZİ DAİRESEL SAYAÇ
+       ========================================================================= */
+    .main-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 12px 0;
+    }
+
+    .dhikr-header {
+      text-align: center;
+      max-width: 340px;
+      padding: 0 8px;
+    }
+
+    .dhikr-title {
+      margin: 0;
+      font-size: clamp(1.45rem, 5vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .dhikr-note {
+      margin: 6px 0 0;
+      font-size: 0.85rem;
+      min-height: 1.25rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .counter-shell {
+      position: relative;
+      width: min(74vw, 290px);
+      height: min(74vw, 290px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .progress-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .progress-track {
+      fill: none;
+      stroke: var(--ring-track);
+    }
+
+    .progress-fill {
+      fill: none;
+      stroke: var(--accent);
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.24s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
+    }
+
+    .progress-fill.is-gold {
+      stroke: var(--gold);
+    }
+
+    .counter-btn {
+      position: relative;
+      z-index: 2;
+      width: 82%;
+      height: 82%;
+      border-radius: 50%;
+      background: var(--counter-bg);
+      border: 1px solid var(--border);
+      box-shadow: var(--counter-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      outline: none;
+      transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .counter-btn:active,
+    .counter-btn.is-pressed {
+      transform: scale(0.955);
+      border-color: var(--border-gold);
+      box-shadow: var(--counter-shadow-active);
+    }
+
+    .counter-btn.celebrate {
+      animation: goldPulse 0.9s ease-out;
+    }
+
+    @keyframes goldPulse {
+      0% { box-shadow: 0 0 0 0 rgba(197, 157, 63, 0.5), var(--counter-shadow); }
+      50% { box-shadow: 0 0 38px 10px rgba(197, 157, 63, 0.35), var(--counter-shadow); }
+      100% { box-shadow: 0 0 0 0 rgba(197, 157, 63, 0), var(--counter-shadow); }
+    }
+
+    .ripple-effect {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--ripple-color);
+      transform: scale(0);
+      animation: rippleAnim 0.45s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(2.6);
+        opacity: 0;
+      }
+    }
+
+    .count-value {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(3.3rem, 13vw, 4.4rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+    }
+
+    .count-target {
+      position: relative;
+      z-index: 2;
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Hedef Tamamlandı Bildirimi */
+    .goal-banner {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .goal-banner:active {
+      transform: scale(0.96);
+    }
+
+    /* =========================================================================
+       6. ALT KONTROL ÇUBUĞU
+       ========================================================================= */
+    .bottom-controls {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      padding-top: 8px;
+    }
+
+    .ctrl-btn {
+      height: 48px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 0.74rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: transform 0.12s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.95);
+    }
+
+    .ctrl-btn.is-off {
+      color: var(--text-muted);
+      opacity: 0.68;
+    }
+
+    /* =========================================================================
+       7. TAM EKRAN KARARTMA MODU (OLED SİMSİYAH ZİKİR MODU)
+       ========================================================================= */
+    #blackoutOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: env(safe-area-inset-top, 16px) 20px env(safe-area-inset-bottom, 20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+      touch-action: manipulation;
+    }
+
+    #blackoutOverlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .blackout-corner-btn {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #3f3f3f;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .blackout-corner-btn:active {
+      color: #6b6b6b;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    #blackoutUndoBtn {
+      left: max(16px, env(safe-area-inset-left));
+    }
+
+    #blackoutExitBtn {
+      right: max(16px, env(safe-area-inset-right));
+    }
+
+    .blackout-center {
+      text-align: center;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    #blackoutCount {
+      font-size: clamp(4.2rem, 18vw, 6rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #4a4a4a;
+      transition: color 0.15s ease, transform 0.1s ease;
+    }
+
+    #blackoutCount.tap-pulse {
+      color: #5e5e5e;
+      transform: scale(1.025);
+    }
+
+    #blackoutCount.goal-glow {
+      color: #7a6530;
+    }
+
+    #blackoutMeta {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #2d2d2d;
+      letter-spacing: 0.01em;
+    }
+
+    #blackoutNextBtn {
+      position: fixed;
+      bottom: max(28px, env(safe-area-inset-bottom));
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #7a6530;
+      background: rgba(122, 101, 48, 0.12);
+      border: 1px solid rgba(122, 101, 48, 0.28);
+    }
+
+    /* =========================================================================
+       8. TOAST VE MODALLAR
+       ========================================================================= */
+    .toast-wrap {
+      position: fixed;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      width: min(92%, 380px);
+    }
+
+    .toast-box {
+      background: var(--toast-bg);
+      color: var(--toast-text);
+      border-radius: 16px;
+      padding: 12px 16px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      animation: fadeUp 0.2s ease;
+    }
+
+    .toast-undo-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #172522;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3);
+      animation: fadeUp 0.2s ease;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .preset-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .preset-btn.selected {
+      color: #0e1412;
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .modal-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .btn-primary {
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0e1412;
+    }
+
+    .btn-secondary {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .btn-danger {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .btn-danger-solid {
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       NORMAL ARAYÜZ (AYDINLIK / KARANLIK TEMA)
+       ========================================================================= -->
+  <div class="app-shell">
+    <!-- Üst Çubuk -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </div>
+        <h1 class="brand-title">Zikirmatik</h1>
+      </div>
+
+      <div class="header-actions">
+        <!-- Normal Ekran Aydınlık / Karanlık Tema Butonu -->
+        <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Aydınlık veya Karanlık Temaya Geç" title="Tema Değiştir">
+          <!-- Aydınlık temadayken Ay ikonu, Karanlık temadayken Güneş ikonu görünür -->
+          <svg id="moonIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="sunIcon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <!-- Ayrı Tam Ekran Karartma Modu Butonu -->
+        <button id="enterBlackoutBtn" type="button" class="icon-btn blackout-trigger" aria-label="Ekranı Karart (Simsiyah Zikir Modu)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+            <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+            <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+            <line x1="2" y1="2" x2="22" y2="22"></line>
+          </svg>
+          <span>Ekranı Karart</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Zikir Sekmeleri -->
+    <nav class="tabs-bar" aria-label="Zikir Sekmeleri">
+      <div id="dhikrTabs" class="tabs-scroll"></div>
+      <button id="addDhikrBtn" type="button" class="add-tab-btn" aria-label="Yeni Zikir Ekle">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>Yeni Zikir</span>
+      </button>
+    </nav>
+
+    <!-- Merkezi Zikir Alanı -->
+    <main class="main-stage">
+      <div class="dhikr-header">
+        <h2 id="activeName" class="dhikr-title">Sübhanallah</h2>
+        <p id="activeNote" class="dhikr-note"></p>
+      </div>
+
+      <!-- Yuvarlak Sayaç ve SVG İlerleme Halkası -->
+      <div class="counter-shell">
+        <svg class="progress-svg" viewBox="0 0 260 260" aria-hidden="true">
+          <circle class="progress-track" cx="130" cy="130" r="118" stroke-width="8"></circle>
+          <circle id="progressRing" class="progress-fill" cx="130" cy="130" r="118" stroke-width="8"
+            stroke-dasharray="741.42" stroke-dashoffset="741.42"></circle>
+        </svg>
+
+        <button id="counterBtn" type="button" class="counter-btn" aria-label="Zikir sayacını artır">
+          <span id="countDisplay" class="count-value tabular-nums">0</span>
+          <span id="targetDisplay" class="count-target tabular-nums">0 / 33</span>
+        </button>
+      </div>
+
+      <!-- Hedef Tamamlandı Bildirimi -->
+      <button id="goalNextBtn" type="button" class="goal-banner hidden">
+        <span>Hedef Tamamlandı — Sonraki Zikre Geç →</span>
+      </button>
+    </main>
+
+    <!-- Alt Kontroller -->
+    <footer class="bottom-controls">
+      <button id="decrementBtn" type="button" class="ctrl-btn" aria-label="Bir azalt">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7v6h6"></path>
+          <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
+        </svg>
+        <span>Geri Al</span>
+      </button>
+
+      <button id="resetBtn" type="button" class="ctrl-btn" aria-label="Sayacı sıfırla">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+          <path d="M21 3v5h-5"></path>
+        </svg>
+        <span>Sıfırla</span>
+      </button>
+
+      <button id="editBtn" type="button" class="ctrl-btn" aria-label="Aktif zikri düzenle">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+        <span>Düzenle</span>
+      </button>
+
+      <button id="soundToggleBtn" type="button" class="ctrl-btn" aria-label="Sesi aç veya kapat">
+        <svg id="soundOnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <svg id="soundOffIcon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <span>Ses</span>
+      </button>
+
+      <button id="vibrateToggleBtn" type="button" class="ctrl-btn" aria-label="Titreşimi aç veya kapat">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="7" y="4" width="10" height="16" rx="2"></rect>
+          <path d="M3 8v8"></path>
+          <path d="M21 8v8"></path>
+        </svg>
+        <span>Titreşim</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       TAM EKRAN KARARTMA MODU (OLED SİMSİYAH)
+       ========================================================================= -->
+  <div id="blackoutOverlay" role="button" tabindex="0" aria-label="Karartma Modu - Saymak için ekranın herhangi bir yerine dokunun">
+    <button id="blackoutUndoBtn" type="button" class="blackout-corner-btn" aria-label="Bir azalt">-1</button>
+    <button id="blackoutExitBtn" type="button" class="blackout-corner-btn" aria-label="Karartma modundan çık">Çık</button>
+
+    <div class="blackout-center">
+      <div id="blackoutCount" class="tabular-nums">0</div>
+      <div id="blackoutMeta" class="tabular-nums">Sübhanallah • 0 / 33</div>
+    </div>
+
+    <button id="blackoutNextBtn" type="button" class="hidden">Hedef tamamlandı • Sonraki zikre geç →</button>
+  </div>
+
+  <!-- =========================================================================
+       TOAST BİLDİRİMİ (GERİ AL DESTEKLİ)
+       ========================================================================= -->
+  <div id="toastWrap" class="toast-wrap hidden">
+    <div class="toast-box">
+      <span id="toastText"></span>
+      <button id="toastUndoBtn" type="button" class="toast-undo-btn hidden">Geri Al</button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       ZİKİR EKLE / DÜZENLE MODALI
+       ========================================================================= -->
+  <div id="dhikrModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle" class="modal-title">Yeni Zikir Ekle</h3>
+        <button id="closeModalBtn" type="button" class="modal-close" aria-label="Kapat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="dhikrForm">
+        <input type="hidden" id="editIdInput" />
+
+        <div class="form-group">
+          <label for="nameInput" class="form-label">Zikir Adı *</label>
+          <input id="nameInput" type="text" class="form-input" required maxlength="60" placeholder="Örn: Estağfurullah" />
+        </div>
+
+        <div class="form-group">
+          <label for="noteInput" class="form-label">Kısa Not / Anlam (İsteğe bağlı)</label>
+          <input id="noteInput" type="text" class="form-input" maxlength="120" placeholder="Örn: Allah'tan bağışlanma dilerim" />
+        </div>
+
+        <div class="form-group">
+          <label for="targetInput" class="form-label">Hedef Sayı (0 = Sınırsız)</label>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" data-preset="33">33</button>
+            <button type="button" class="preset-btn" data-preset="99">99</button>
+            <button type="button" class="preset-btn" data-preset="100">100</button>
+            <button type="button" class="preset-btn" data-preset="500">500</button>
+            <button type="button" class="preset-btn" data-preset="0">Sınırsız</button>
+          </div>
+          <input id="targetInput" type="number" class="form-input tabular-nums" min="0" max="100000" value="33" placeholder="Özel sayı girin" />
+        </div>
+
+        <div class="modal-footer">
+          <button id="openDeleteConfirmBtn" type="button" class="btn-danger hidden">Zikri Sil</button>
+          <div class="modal-footer-right">
+            <button id="cancelModalBtn" type="button" class="btn-secondary">Vazgeç</button>
+            <button type="submit" class="btn-primary">Kaydet</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       ZİKİR SİLME ONAY MODALI
+       ========================================================================= -->
+  <div id="deleteConfirmModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="deleteModalTitle" class="modal-title">Zikri Sil</h3>
+      </div>
+      <p id="deleteConfirmText" style="margin: 0 0 18px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45;">
+        Bu zikri silmek istediğinize emin misiniz?
+      </p>
+      <div class="modal-footer">
+        <div class="modal-footer-right">
+          <button id="cancelDeleteBtn" type="button" class="btn-secondary">Vazgeç</button>
+          <button id="confirmDeleteBtn" type="button" class="btn-danger-solid">Evet, Sil</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. SABİTLER VE VARSAYILAN DURUM
+      // =========================================================================
+      const STORAGE_KEY = 'zikirmatik_v3_state';
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 118; // ~741.42
+      const THEME_COLORS = {
+        light: '#f7f5ef',
+        dark: '#0e1412',
+        blackout: '#000000'
+      };
+
+      const DEFAULT_DHIKRS = [
+        { id: 'd-subhanallah', name: 'Sübhanallah', note: 'Allah tüm noksan sıfatlardan münezzehtir', target: 33, count: 0 },
+        { id: 'd-elhamdulillah', name: 'Elhamdülillah', note: 'Hamd yalnızca Allah’a mahsustur', target: 33, count: 0 },
+        { id: 'd-allahuekber', name: 'Allahu Ekber', note: 'Allah en büyüktür', target: 33, count: 0 },
+        { id: 'd-estagfurullah', name: 'Estağfurullah', note: 'Allah’tan bağışlanma dilerim', target: 100, count: 0 },
+        { id: 'd-salavat', name: 'Salavat-ı Şerife', note: 'Allahümme salli alâ seyyidinâ Muhammed', target: 100, count: 0 }
+      ];
+
+      let state = {
+        dhikrs: [],
+        activeId: null,
+        theme: 'light', // 'light' | 'dark'
+        sound: true,
+        vibrate: true
+      };
+
+      let isBlackout = false;
+      let wakeLockSentinel = null;
+      let audioCtx = null;
+      let undoResetData = null;
+      let pendingDeleteId = null;
+      let toastTimer = null;
+      let blackoutPulseTimer = null;
+      let blackoutGoalTimer = null;
+
+      // =========================================================================
+      // 2. DOM ELEMANLARI
+      // =========================================================================
+      const el = {
+        themeColorMeta: document.getElementById('themeColorMeta'),
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        moonIcon: document.getElementById('moonIcon'),
+        sunIcon: document.getElementById('sunIcon'),
+        enterBlackoutBtn: document.getElementById('enterBlackoutBtn'),
+        dhikrTabs: document.getElementById('dhikrTabs'),
+        addDhikrBtn: document.getElementById('addDhikrBtn'),
+        activeName: document.getElementById('activeName'),
+        activeNote: document.getElementById('activeNote'),
+        progressRing: document.getElementById('progressRing'),
+        counterBtn: document.getElementById('counterBtn'),
+        countDisplay: document.getElementById('countDisplay'),
+        targetDisplay: document.getElementById('targetDisplay'),
+        goalNextBtn: document.getElementById('goalNextBtn'),
+        decrementBtn: document.getElementById('decrementBtn'),
+        resetBtn: document.getElementById('resetBtn'),
+        editBtn: document.getElementById('editBtn'),
+        soundToggleBtn: document.getElementById('soundToggleBtn'),
+        soundOnIcon: document.getElementById('soundOnIcon'),
+        soundOffIcon: document.getElementById('soundOffIcon'),
+        vibrateToggleBtn: document.getElementById('vibrateToggleBtn'),
+        // Karartma Modu
+        blackoutOverlay: document.getElementById('blackoutOverlay'),
+        blackoutUndoBtn: document.getElementById('blackoutUndoBtn'),
+        blackoutExitBtn: document.getElementById('blackoutExitBtn'),
+        blackoutCount: document.getElementById('blackoutCount'),
+        blackoutMeta: document.getElementById('blackoutMeta'),
+        blackoutNextBtn: document.getElementById('blackoutNextBtn'),
+        // Toast
+        toastWrap: document.getElementById('toastWrap'),
+        toastText: document.getElementById('toastText'),
+        toastUndoBtn: document.getElementById('toastUndoBtn'),
+        // Zikir Modalı
+        dhikrModal: document.getElementById('dhikrModal'),
+        modalTitle: document.getElementById('modalTitle'),
+        closeModalBtn: document.getElementById('closeModalBtn'),
+        cancelModalBtn: document.getElementById('cancelModalBtn'),
+        dhikrForm: document.getElementById('dhikrForm'),
+        editIdInput: document.getElementById('editIdInput'),
+        nameInput: document.getElementById('nameInput'),
+        noteInput: document.getElementById('noteInput'),
+        targetInput: document.getElementById('targetInput'),
+        openDeleteConfirmBtn: document.getElementById('openDeleteConfirmBtn'),
+        // Silme Onay Modalı
+        deleteConfirmModal: document.getElementById('deleteConfirmModal'),
+        deleteConfirmText: document.getElementById('deleteConfirmText'),
+        cancelDeleteBtn: document.getElementById('cancelDeleteBtn'),
+        confirmDeleteBtn: document.getElementById('confirmDeleteBtn')
+      };
+
+      // =========================================================================
+      // 3. LOCALSTORAGE YÖNETİMİ
+      // =========================================================================
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state.dhikrs = Array.isArray(parsed.dhikrs) && parsed.dhikrs.length > 0
+              ? parsed.dhikrs
+              : JSON.parse(JSON.stringify(DEFAULT_DHIKRS));
+            state.activeId = parsed.activeId || state.dhikrs[0].id;
+            state.theme = parsed.theme === 'dark' ? 'dark' : 'light';
+            state.sound = parsed.sound !== undefined ? Boolean(parsed.sound) : true;
+            state.vibrate = parsed.vibrate !== undefined ? Boolean(parsed.vibrate) : true;
+          } else {
+            state.dhikrs = JSON.parse(JSON.stringify(DEFAULT_DHIKRS));
+            state.activeId = state.dhikrs[0].id;
+          }
+        } catch (err) {
+          state.dhikrs = JSON.parse(JSON.stringify(DEFAULT_DHIKRS));
+          state.activeId = state.dhikrs[0].id;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Depolama erişim hatası sessizce geçilir
+        }
+      }
+
+      function getActiveDhikr() {
+        return state.dhikrs.find(d => d.id === state.activeId) || state.dhikrs[0];
+      }
+
+      // =========================================================================
+      // 4. TEMA VE KARARTMA MODU YÖNETİMİ
+      // =========================================================================
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        if (!isBlackout) {
+          el.themeColorMeta.setAttribute('content', THEME_COLORS[state.theme]);
+        }
+        // Aydınlık temadayken Ay ikonu, Karanlık temadayken Güneş ikonu göster
+        el.moonIcon.classList.toggle('hidden', state.theme === 'dark');
+        el.sunIcon.classList.toggle('hidden', state.theme === 'light');
+      }
+
+      function toggleTheme() {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        applyTheme();
+        saveState();
+      }
+
+      async function requestWakeLock() {
+        if (!('wakeLock' in navigator)) return;
+        try {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+        } catch (e) {}
+      }
+
+      async function releaseWakeLock() {
+        if (wakeLockSentinel) {
+          try {
+            await wakeLockSentinel.release();
+          } catch (e) {}
+          wakeLockSentinel = null;
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && isBlackout) {
+          requestWakeLock();
+        }
+      });
+
+      function enterBlackoutMode() {
+        isBlackout = true;
+        document.body.classList.add('blackout-active');
+        el.blackoutOverlay.classList.add('visible');
+        el.themeColorMeta.setAttribute('content', THEME_COLORS.blackout);
+        el.blackoutNextBtn.classList.add('hidden');
+        renderCounter();
+        requestWakeLock();
+      }
+
+      function exitBlackoutMode() {
+        isBlackout = false;
+        document.body.classList.remove('blackout-active');
+        el.blackoutOverlay.classList.remove('visible');
+        // Kullanıcı daha önce hangi normal temadaysa ona geri dön
+        el.themeColorMeta.setAttribute('content', THEME_COLORS[state.theme]);
+        releaseWakeLock();
+      }
+
+      // =========================================================================
+      // 5. WEB AUDIO API SESLERİ VE TİTREŞİM
+      // =========================================================================
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) audioCtx = new AudioCtx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      function playClickSound() {
+        if (!state.sound) return;
+        try {
+          ensureAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(460, now);
+          osc.frequency.exponentialRampToValueAtTime(160, now + 0.04);
+          gain.gain.setValueAtTime(isBlackout ? 0.05 : 0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        } catch (e) {}
+      }
+
+      function playCompletionChime() {
+        if (!state.sound) return;
+        try {
+          ensureAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          [523.25, 659.25].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            const start = now + i * 0.09;
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(0.075, start + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.55);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(start);
+            osc.stop(start + 0.6);
+          });
+        } catch (e) {}
+      }
+
+      function triggerVibrate(pattern) {
+        if (!state.vibrate || !navigator.vibrate) return;
+        try {
+          navigator.vibrate(pattern);
+        } catch (e) {}
+      }
+
+      // =========================================================================
+      // 6. ARAYÜZ GÜNCELLEME (RENDER)
+      // =========================================================================
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderControls() {
+        el.soundOnIcon.classList.toggle('hidden', !state.sound);
+        el.soundOffIcon.classList.toggle('hidden', state.sound);
+        el.soundToggleBtn.classList.toggle('is-off', !state.sound);
+        el.vibrateToggleBtn.classList.toggle('is-off', !state.vibrate);
+      }
+
+      function renderTabs() {
+        el.dhikrTabs.innerHTML = '';
+        state.dhikrs.forEach(dhikr => {
+          const isActive = dhikr.id === state.activeId;
+          const isCompleted = dhikr.target > 0 && dhikr.count >= dhikr.target;
+          const countLabel = dhikr.target > 0 ? `${dhikr.count}/${dhikr.target}` : `${dhikr.count}`;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `dhikr-tab${isActive ? ' active' : ''}${isCompleted ? ' completed' : ''}`;
+          btn.innerHTML = `
+            <span class="dhikr-tab-name">${escapeHtml(dhikr.name)}</span>
+            <span class="dhikr-tab-count tabular-nums">· ${countLabel}</span>
+          `;
+          btn.addEventListener('click', () => selectDhikr(dhikr.id));
+          el.dhikrTabs.appendChild(btn);
+
+          if (isActive) {
+            requestAnimationFrame(() => {
+              btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            });
+          }
+        });
+      }
+
+      function renderCounter() {
+        const dhikr = getActiveDhikr();
+        if (!dhikr) return;
+
+        el.activeName.textContent = dhikr.name;
+        el.activeNote.textContent = dhikr.note || '';
+        el.countDisplay.textContent = dhikr.count;
+
+        const targetText = dhikr.target > 0 ? `${dhikr.count} / ${dhikr.target}` : 'Sınırsız';
+        el.targetDisplay.textContent = targetText;
+
+        // SVG İlerleme Halkası
+        el.progressRing.style.strokeDasharray = RING_CIRCUMFERENCE;
+        if (dhikr.target > 0) {
+          const remainder = dhikr.count % dhikr.target;
+          const isExactGoal = dhikr.count > 0 && remainder === 0;
+          const ratio = isExactGoal ? 1 : (remainder / dhikr.target);
+          el.progressRing.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - ratio);
+          el.progressRing.classList.toggle('is-gold', isExactGoal || dhikr.count >= dhikr.target);
+        } else {
+          const ambientRatio = (dhikr.count % 100) / 100;
+          el.progressRing.style.strokeDashoffset = dhikr.count === 0 ? RING_CIRCUMFERENCE : RING_CIRCUMFERENCE * (1 - (ambientRatio || 1));
+          el.progressRing.classList.remove('is-gold');
+        }
+
+        // Karartma Modu Metinleri
+        el.blackoutCount.textContent = dhikr.count;
+        el.blackoutMeta.textContent = dhikr.target > 0
+          ? `${dhikr.name} • ${dhikr.count} / ${dhikr.target}`
+          : dhikr.name;
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderControls();
+        renderTabs();
+        renderCounter();
+      }
+
+      // =========================================================================
+      // 7. SAYAÇ İŞLEMLERİ VE ANİMASYONLAR
+      // =========================================================================
+      function spawnRipple(e) {
+        const rect = el.counterBtn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height) * 0.5;
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple-effect';
+        ripple.style.width = ripple.style.height = `${size}px`;
+        const x = (e && e.clientX ? e.clientX - rect.left : rect.width / 2) - size / 2;
+        const y = (e && e.clientY ? e.clientY - rect.top : rect.height / 2) - size / 2;
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+        el.counterBtn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 460);
+      }
+
+      function incrementCount(event) {
+        const dhikr = getActiveDhikr();
+        if (!dhikr) return;
+
+        dhikr.count += 1;
+        const isGoalHit = dhikr.target > 0 && dhikr.count > 0 && dhikr.count % dhikr.target === 0;
+
+        if (isBlackout) {
+          if (isGoalHit) {
+            triggerVibrate([45, 70, 45]);
+            playCompletionChime();
+            el.blackoutCount.classList.add('goal-glow');
+            clearTimeout(blackoutGoalTimer);
+            blackoutGoalTimer = setTimeout(() => el.blackoutCount.classList.remove('goal-glow'), 1100);
+            if (state.dhikrs.length > 1) {
+              el.blackoutNextBtn.classList.remove('hidden');
+            }
+          } else {
+            triggerVibrate(14);
+            playClickSound();
+            el.blackoutCount.classList.add('tap-pulse');
+            clearTimeout(blackoutPulseTimer);
+            blackoutPulseTimer = setTimeout(() => el.blackoutCount.classList.remove('tap-pulse'), 120);
+            el.blackoutNextBtn.classList.add('hidden');
+          }
+        } else {
+          spawnRipple(event);
+          if (isGoalHit) {
+            triggerVibrate([45, 70, 45]);
+            playCompletionChime();
+            el.counterBtn.classList.remove('celebrate');
+            void el.counterBtn.offsetWidth;
+            el.counterBtn.classList.add('celebrate');
+            if (state.dhikrs.length > 1) {
+              el.goalNextBtn.classList.remove('hidden');
+            }
+          } else {
+            triggerVibrate(14);
+            playClickSound();
+            el.goalNextBtn.classList.add('hidden');
+          }
+        }
+
+        saveState();
+        renderCounter();
+        renderTabs();
+      }
+
+      function decrementCount() {
+        const dhikr = getActiveDhikr();
+        if (!dhikr || dhikr.count <= 0) return;
+        dhikr.count -= 1;
+        el.goalNextBtn.classList.add('hidden');
+        el.blackoutNextBtn.classList.add('hidden');
+        triggerVibrate(10);
+        saveState();
+        renderCounter();
+        renderTabs();
+      }
+
+      function resetCurrentCount() {
+        const dhikr = getActiveDhikr();
+        if (!dhikr || dhikr.count === 0) {
+          showToast('Sayaç zaten sıfır.', false);
+          return;
+        }
+        undoResetData = { id: dhikr.id, count: dhikr.count };
+        dhikr.count = 0;
+        el.goalNextBtn.classList.add('hidden');
+        saveState();
+        renderCounter();
+        renderTabs();
+        showToast(`"${dhikr.name}" sıfırlandı.`, true);
+      }
+
+      function undoReset() {
+        if (!undoResetData) return;
+        const dhikr = state.dhikrs.find(d => d.id === undoResetData.id);
+        if (dhikr) {
+          dhikr.count = undoResetData.count;
+          saveState();
+          renderCounter();
+          renderTabs();
+        }
+        undoResetData = null;
+        hideToast();
+      }
+
+      function selectDhikr(id) {
+        state.activeId = id;
+        el.goalNextBtn.classList.add('hidden');
+        el.blackoutNextBtn.classList.add('hidden');
+        saveState();
+        renderTabs();
+        renderCounter();
+      }
+
+      function goToNextDhikr() {
+        const idx = state.dhikrs.findIndex(d => d.id === state.activeId);
+        const nextIdx = (idx + 1) % state.dhikrs.length;
+        selectDhikr(state.dhikrs[nextIdx].id);
+      }
+
+      // =========================================================================
+      // 8. TOAST BİLDİRİMİ
+      // =========================================================================
+      function showToast(msg, withUndo) {
+        el.toastText.textContent = msg;
+        el.toastUndoBtn.classList.toggle('hidden', !withUndo);
+        el.toastWrap.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          hideToast();
+          undoResetData = null;
+        }, 4500);
+      }
+
+      function hideToast() {
+        el.toastWrap.classList.add('hidden');
+      }
+
+      // =========================================================================
+      // 9. ZİKİR EKLE / DÜZENLE / SİLME ONAY MODALLARI
+      // =========================================================================
+      function highlightPreset(val) {
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.preset === String(val));
+        });
+      }
+
+      function openDhikrModal(dhikr = null) {
+        if (dhikr) {
+          el.modalTitle.textContent = 'Zikri Düzenle';
+          el.editIdInput.value = dhikr.id;
+          el.nameInput.value = dhikr.name;
+          el.noteInput.value = dhikr.note || '';
+          el.targetInput.value = dhikr.target;
+          el.openDeleteConfirmBtn.classList.toggle('hidden', state.dhikrs.length <= 1);
+        } else {
+          el.modalTitle.textContent = 'Yeni Zikir Ekle';
+          el.editIdInput.value = '';
+          el.nameInput.value = '';
+          el.noteInput.value = '';
+          el.targetInput.value = '33';
+          el.openDeleteConfirmBtn.classList.add('hidden');
+        }
+        highlightPreset(el.targetInput.value);
+        el.dhikrModal.classList.remove('hidden');
+        setTimeout(() => el.nameInput.focus(), 60);
+      }
+
+      function closeDhikrModal() {
+        el.dhikrModal.classList.add('hidden');
+      }
+
+      function openDeleteConfirmModal(id) {
+        const dhikr = state.dhikrs.find(d => d.id === id);
+        if (!dhikr || state.dhikrs.length <= 1) return;
+        pendingDeleteId = id;
+        el.deleteConfirmText.textContent = `"${dhikr.name}" zikrini ve sayacını kalıcı olarak silmek istediğinize emin misiniz?`;
+        el.deleteConfirmModal.classList.remove('hidden');
+      }
+
+      function closeDeleteConfirmModal() {
+        pendingDeleteId = null;
+        el.deleteConfirmModal.classList.add('hidden');
+      }
+
+      el.dhikrForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = el.nameInput.value.trim();
+        if (!name) return;
+        const note = el.noteInput.value.trim();
+        const target = Math.max(0, parseInt(el.targetInput.value, 10) || 0);
+        const editId = el.editIdInput.value;
+
+        if (editId) {
+          const existing = state.dhikrs.find(d => d.id === editId);
+          if (existing) {
+            existing.name = name;
+            existing.note = note;
+            existing.target = target;
+          }
+          showToast('Zikir güncellendi.', false);
+        } else {
+          const newDhikr = { id: 'd-' + Date.now(), name, note, target, count: 0 };
+          state.dhikrs.push(newDhikr);
+          state.activeId = newDhikr.id;
+          el.goalNextBtn.classList.add('hidden');
+          showToast(`"${name}" eklendi.`, false);
+        }
+
+        saveState();
+        closeDhikrModal();
+        renderAll();
+      });
+
+      el.openDeleteConfirmBtn.addEventListener('click', () => {
+        const editId = el.editIdInput.value;
+        if (editId) openDeleteConfirmModal(editId);
+      });
+
+      el.confirmDeleteBtn.addEventListener('click', () => {
+        if (!pendingDeleteId || state.dhikrs.length <= 1) return;
+        state.dhikrs = state.dhikrs.filter(d => d.id !== pendingDeleteId);
+        if (state.activeId === pendingDeleteId) {
+          state.activeId = state.dhikrs[0].id;
+        }
+        saveState();
+        closeDeleteConfirmModal();
+        closeDhikrModal();
+        renderAll();
+        showToast('Zikir silindi.', false);
+      });
+
+      el.cancelDeleteBtn.addEventListener('click', closeDeleteConfirmModal);
+      el.deleteConfirmModal.addEventListener('click', (e) => {
+        if (e.target === el.deleteConfirmModal) closeDeleteConfirmModal();
+      });
+
+      // =========================================================================
+      // 10. OLAY DİNLEYİCİLERİ
+      // =========================================================================
+      el.themeToggleBtn.addEventListener('click', toggleTheme);
+      el.enterBlackoutBtn.addEventListener('click', enterBlackoutMode);
+
+      el.counterBtn.addEventListener('click', (e) => incrementCount(e));
+      el.decrementBtn.addEventListener('click', decrementCount);
+      el.resetBtn.addEventListener('click', resetCurrentCount);
+      el.editBtn.addEventListener('click', () => openDhikrModal(getActiveDhikr()));
+      el.addDhikrBtn.addEventListener('click', () => openDhikrModal(null));
+      el.goalNextBtn.addEventListener('click', goToNextDhikr);
+      el.toastUndoBtn.addEventListener('click', undoReset);
+
+      el.soundToggleBtn.addEventListener('click', () => {
+        state.sound = !state.sound;
+        saveState();
+        renderControls();
+        showToast(state.sound ? 'Ses açıldı.' : 'Ses kapatıldı.', false);
+      });
+
+      el.vibrateToggleBtn.addEventListener('click', () => {
+        state.vibrate = !state.vibrate;
+        saveState();
+        renderControls();
+        if (state.vibrate) triggerVibrate(14);
+        showToast(state.vibrate ? 'Titreşim açıldı.' : 'Titreşim kapatıldı.', false);
+      });
+
+      // Karartma Modu Kontrolleri (stopPropagation ile sayacı tetiklemez)
+      el.blackoutOverlay.addEventListener('click', () => {
+        if (isBlackout) incrementCount();
+      });
+
+      el.blackoutUndoBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        decrementCount();
+      });
+
+      el.blackoutExitBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        exitBlackoutMode();
+      });
+
+      el.blackoutNextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToNextDhikr();
+      });
+
+      // Modal Kontrolleri
+      el.closeModalBtn.addEventListener('click', closeDhikrModal);
+      el.cancelModalBtn.addEventListener('click', closeDhikrModal);
+      el.dhikrModal.addEventListener('click', (e) => {
+        if (e.target === el.dhikrModal) closeDhikrModal();
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          el.targetInput.value = btn.dataset.preset;
+          highlightPreset(btn.dataset.preset);
+        });
+      });
+      el.targetInput.addEventListener('input', () => highlightPreset(el.targetInput.value));
+
+      // Klavye Desteği (Space ile sayma, Escape ile modal/karartma çıkışı)
+      document.addEventListener('keydown', (e) => {
+        const anyModalOpen = !el.dhikrModal.classList.contains('hidden') || !el.deleteConfirmModal.classList.contains('hidden');
+        if (e.key === 'Escape') {
+          if (!el.deleteConfirmModal.classList.contains('hidden')) closeDeleteConfirmModal();
+          else if (!el.dhikrModal.classList.contains('hidden')) closeDhikrModal();
+          else if (isBlackout) exitBlackoutMode();
+          return;
+        }
+        if (e.code === 'Space' && !anyModalOpen && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (!isBlackout) {
+            el.counterBtn.classList.add('is-pressed');
+            setTimeout(() => el.counterBtn.classList.remove('is-pressed'), 100);
+          }
+          incrementCount();
+        }
+      });
+
+      // Başlat
+      loadState();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
